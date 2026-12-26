@@ -1,0 +1,37 @@
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Person {
+protected:
+    string name;
+    int age;
+
+public:
+    Person(string n, int a) : name(move(n)), age(a) {}
+    void displayPersonInfo() const {
+        cout << "Name: " << name << ", Age: " << age << "\n";
+    }
+};
+
+class Employee : public Person {
+private:
+    int employeeId;
+    double salary;
+
+public:
+    Employee(string n, int a, int id, double sal)
+        : Person(move(n), a), employeeId(id), salary(sal) {}
+
+    void displayEmployeeInfo() const {
+        displayPersonInfo();
+        cout << "Employee ID: " << employeeId << ", Salary: " << salary << "\n";
+    }
+};
+
+int main() {
+    Employee emp("Nadia Karim", 29, 502, 65000.0);
+    emp.displayEmployeeInfo();
+    return 0;
+}
