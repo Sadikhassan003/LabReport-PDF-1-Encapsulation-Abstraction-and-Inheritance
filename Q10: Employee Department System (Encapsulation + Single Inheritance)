@@ -1,0 +1,44 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Person {
+private:
+    string name;
+    int age = 0;
+
+public:
+    void setName(string name) { this->name = move(name); }
+    void setAge(int age) { this->age = age; }
+    string getName() const { return name; }
+    int getAge() const { return age; }
+};
+
+class Employee : public Person {
+private:
+    int employeeId = 0;
+    double salary = 0.0;
+
+public:
+    void setEmployeeId(int employeeId) { this->employeeId = employeeId; }
+    void setSalary(double salary) { this->salary = salary; }
+    int getEmployeeId() const { return employeeId; }
+    double getSalary() const { return salary; }
+
+    void displayDetails() const {
+        cout << "Name: " << getName()
+             << ", Age: " << getAge()
+             << ", ID: " << employeeId
+             << ", Salary: " << salary << "\n";
+    }
+};
+
+int main() {
+    Employee emp;
+    emp.setName("Sadia Islam");
+    emp.setAge(31);
+    emp.setEmployeeId(804);
+    emp.setSalary(78000.0);
+    emp.displayDetails();
+    return 0;
+}
