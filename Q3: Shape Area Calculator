@@ -1,0 +1,39 @@
+#include <iostream>
+using namespace std;
+
+class Shape {
+protected:
+    double dimension;
+
+public:
+    explicit Shape(double d = 0.0) : dimension(d) {}
+    virtual ~Shape() = default;
+    virtual double calculateArea() const = 0;
+};
+
+class Square : public Shape {
+public:
+    explicit Square(double side) : Shape(side) {}
+    double calculateArea() const override { return dimension * dimension; }
+};
+
+class Circle : public Shape {
+public:
+    explicit Circle(double radius) : Shape(radius) {}
+    double calculateArea() const override { return 3.141592653589793 * dimension * dimension; }
+};
+
+int main() {
+    double side, radius;
+    cout << "Enter square side: ";
+    cin >> side;
+    cout << "Enter circle radius: ";
+    cin >> radius;
+
+    Square sq(side);
+    Circle ci(radius);
+
+    cout << "Square Area: " << sq.calculateArea() << "\n";
+    cout << "Circle Area: " << ci.calculateArea() << "\n";
+    return 0;
+}
