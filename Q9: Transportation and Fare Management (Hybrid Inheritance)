@@ -1,0 +1,34 @@
+#include <iostream>
+using namespace std;
+
+class Vehicle {
+public:
+    void vehicleInfo() const { cout << "Vehicle base info.\n"; }
+};
+
+class Fare {
+public:
+    void fareInfo(double amount) const { cout << "Fare: " << amount << "\n"; }
+};
+
+class Car : public Vehicle {
+public:
+    void carInfo() const { cout << "Car: Sedan\n"; }
+};
+
+class Bus : public Vehicle, public Fare {
+public:
+    void busInfo() const { cout << "Bus: City Express\n"; }
+};
+
+int main() {
+    Car c;
+    c.vehicleInfo();
+    c.carInfo();
+
+    Bus b;
+    b.Vehicle::vehicleInfo();
+    b.fareInfo(45.0);
+    b.busInfo();
+    return 0;
+}
