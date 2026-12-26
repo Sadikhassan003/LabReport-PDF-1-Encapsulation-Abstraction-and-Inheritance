@@ -1,0 +1,28 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class University {
+public:
+    void universityInfo() const { cout << "University: National Tech University\n"; }
+};
+
+class Department : public University {
+public:
+    void departmentInfo() const { cout << "Department: Computer Science & Engineering\n"; }
+};
+
+class Student : public Department {
+public:
+    void studentInfo(int id, const string& name) const {
+        cout << "Student ID: " << id << ", Name: " << name << "\n";
+    }
+};
+
+int main() {
+    Student s;
+    s.universityInfo();
+    s.departmentInfo();
+    s.studentInfo(202611, "Rafiq Ahmed");
+    return 0;
+}
