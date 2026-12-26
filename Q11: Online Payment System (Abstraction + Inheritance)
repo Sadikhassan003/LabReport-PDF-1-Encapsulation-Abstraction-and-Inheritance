@@ -1,0 +1,29 @@
+#include <iostream>
+using namespace std;
+
+class Payment {
+public:
+    virtual ~Payment() = default;
+    virtual void processPayment() const = 0;
+};
+
+class CreditCardPayment : public Payment {
+public:
+    void processPayment() const override { cout << "Processing payment via Credit Card gateway.\n"; }
+};
+
+class MobileBankingPayment : public Payment {
+public:
+    void processPayment() const override { cout << "Processing payment via Mobile Banking wallet.\n"; }
+};
+
+int main() {
+    Payment* p = new CreditCardPayment();
+    p->processPayment();
+    delete p;
+
+    p = new MobileBankingPayment();
+    p->processPayment();
+    delete p;
+    return 0;
+}
