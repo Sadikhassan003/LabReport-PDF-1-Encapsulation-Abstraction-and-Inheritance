@@ -1,0 +1,38 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class BankAccount {
+private:
+    string accountNumber;
+    string accountHolder;
+    double balance = 0.0;
+
+public:
+    void setAccountNumber(string accountNumber) { this->accountNumber = accountNumber; }
+    void setAccountHolder(string accountHolder) { this->accountHolder = accountHolder; }
+    void setBalance(double balance) {
+        if (balance >= 0.0) {
+            this->balance = balance;
+        } else {
+            cout << "Invalid balance. Keeping existing balance.\n";
+        }
+    }
+
+    string getAccountNumber() const { return accountNumber; }
+    string getAccountHolder() const { return accountHolder; }
+    double getBalance() const { return balance; }
+};
+
+int main() {
+    BankAccount acc;
+    acc.setAccountNumber("AC-9001");
+    acc.setAccountHolder("Tariq Hasan");
+    acc.setBalance(15000.0);
+    acc.setBalance(-500.0); // Rejected
+
+    cout << "Account: " << acc.getAccountNumber()
+         << ", Holder: " << acc.getAccountHolder()
+         << ", Balance: " << acc.getBalance() << "\n";
+    return 0;
+}
